@@ -1,0 +1,11 @@
+Cómo funciona githubActions
+
+En tu máquina local ya has hecho el proceso a mano (docker build, docker tag, docker login, docker push). En GitHub Actions, GitHub levanta una máquina virtual limpia (ubuntu-latest) cada vez que haces push y repite ese mismo flujo de forma automática:
+
+    Descarga tu código del repositorio (actions/checkout).
+
+    Prepara el motor de construcción de Docker (docker/setup-buildx-action).
+
+    Inicia sesión en Docker Hub con tus credenciales secretas (docker/login-action).
+
+    Construye la imagen con tu Dockerfile y la sube a Docker Hub (docker/build-push-action).

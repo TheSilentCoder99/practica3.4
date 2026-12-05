@@ -1,0 +1,38 @@
+¿Cómo se crea una imagen?
+
+tomando esta como ejemplo--->
+
+FROM ubuntu:latest
+
+RUN apt update && apt install -y nginx git
+
+# Limpiar el directorio web de NGINX
+RUN rm -f /var/www/html/*
+
+RUN git clone https://github.com/josejuansanchez/2048.git /var/www/html/
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+
+----->
+
+¿Qué sucede internamente?
+
+1. Docker lee el Dockerfile.
+2. Descarga Ubuntu si no está disponible localmente.
+3. Ejecuta las instrucciones RUN.
+4. Instala NGINX y Git.
+5. Descarga la aplicación 2048.
+6. Guarda el resultado como una imagen llamada nginx-2048, versión 1.0.
+La imagen es una plantilla; todavía no hemos iniciado ningún contenedor.
+
+• docker build. Inicia el proceso de creación de una imagen de contenedor.
+• -t nginx-2048:1.0. Asigna un nombre (nginx-2048) y una versión o etiqueta (1.0) a la imagen resultante para identificarla fácilmente.
+• . (punto). Indica que el contexto de construcción (donde Docker buscará el Dockerfile y los archivos necesarios, como el código del juego 2048) es la carpeta actual.
+
+
+Siguientes pasos habituales
+
+• Verificar la imagen. Ejecuta docker images para confirmar que nginx-2048 aparece en tu lista local.
+
